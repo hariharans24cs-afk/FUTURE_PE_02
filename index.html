@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGC Ad Generator - Classic Rider Cafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 360px;
+            height: 640px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+        }
+
+        .scene::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .scene-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .scene h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .scene p {
+            font-size: 18px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .highlight {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            z-index: 3;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff6b35;
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .scene-indicators {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: background 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #ff6b35;
+        }
+
+        .cta-button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background: #e55a2b;
+        }
+
+        /* Scene backgrounds */
+        .scene-1 {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .scene-2 {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+        }
+
+        .scene-3 {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+        }
+
+        .scene-4 {
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+        }
+
+        .scene-5 {
+            background: linear-gradient(135deg, #27ae60, #2980b9);
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 4;
+        }
+
+        .control-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Scene Indicators -->
+        <div class="scene-indicators">
+            <div class="indicator active" data-scene="0"></div>
+            <div class="indicator" data-scene="1"></div>
+            <div class="indicator" data-scene="2"></div>
+            <div class="indicator" data-scene="3"></div>
+            <div class="indicator" data-scene="4"></div>
+        </div>
+
+        <!-- Scene 1: Hook -->
+        <div class="scene scene-1 active" data-scene="0">
+            <div class="scene-content">
+                <h2>Bro… this café feels like a <span class="highlight">biker movie</span> 🎬</h2>
+            </div>
+        </div>
+
+        <!-- Scene 2: Problem -->
+        <div class="scene scene-2" data-scene="1">
+            <div class="scene-content">
+                <p>Tired of <span class="highlight">boring cafés</span> with no vibe?</p>
+            </div>
+        </div>
+
+        <!-- Scene 3: Solution -->
+        <div class="scene scene-3" data-scene="2">
+            <div class="scene-content">
+                <h2>I found this place… <span class="highlight">Classic Rider Café</span> 🔥</h2>
+            </div>
+        </div>
+
+        <!-- Scene 4: Proof -->
+        <div class="scene scene-4" data-scene="3">
+            <div class="scene-content">
+                <p>Crazy bikes, strong coffee, <span class="highlight">insane ambience!</span></p>
+            </div>
+        </div>
+
+        <!-- Scene 5: CTA -->
+        <div class="scene scene-5" data-scene="4">
+            <div class="scene-content">
+                <h2>Go this weekend. <span class="highlight">Trust me.</span></h2>
+                <button class="cta-button">Visit Now</button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" id="prevBtn">⏮ Prev</button>
+            <button class="control-btn" id="playPauseBtn">⏸ Pause</button>
+            <button class="control-btn" id="nextBtn">Next ⏭</button>
+        </div>
+    </div>
+
+    <script>
+        class UGCAdPlayer {
+            constructor() {
+                this.currentScene = 0;
+                this.totalScenes = 5;
+                this.sceneDuration = 3000; // 3 seconds per scene
+                this.isPlaying = true;
+                this.timer = null;
+                this.progressTimer = null;
+                
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.startAutoPlay();
+                this.updateUI();
+            }
+
+            bindEvents() {
+                document.getElementById('prevBtn').addEventListener('click', () => this.prevScene());
+                document.getElementById('nextBtn').addEventListener('click', () => this.nextScene());
+                document.getElementById('playPauseBtn').addEventListener('click', () => this.togglePlayPause());
+                
+                // Indicator clicks
+                document.querySelectorAll('.indicator').forEach(indicator => {
+                    indicator.addEventListener('click', (e) => {
+                        const sceneIndex = parseInt(e.target.dataset.scene);
+                        this.goToScene(sceneIndex);
+                    });
+                });
+            }
+
+            startAutoPlay() {
+                if (this.timer) clearInterval(this.timer);
+                if (this.progressTimer) clearInterval(this.progressTimer);
+                
+                this.timer = setInterval(() => {
+                    this.nextScene();
+                }, this.sceneDuration);
+                
+                this.startProgress();
+            }
+
+            startProgress() {
+                const progressFill = document.querySelector('.progress-fill');
+                let progress = 0;
+                const increment = 100 / (this.sceneDuration / 100);
+                
+                if (this.progressTimer) clearInterval(this.progressTimer);
+                
+                this.progressTimer = setInterval(() => {
+                    progress += increment;
+                    if (progress >= 100) {
+                        progress = 0;
+                    }
+                    progressFill.style.width = progress + '%';
+                }, 100);
+            }
+
+            nextScene() {
+                this.currentScene = (this.currentScene + 1) % this.totalScenes;
+                this.updateUI();
+                this.resetProgress();
+            }
+
+            prevScene() {
+                this.currentScene = (this.currentScene - 1 + this.totalScenes) % this.totalScenes;
+                this.updateUI();
+                this.resetProgress();
+            }
+
+            goToScene(index) {
+                this.currentScene = index;
+                this.updateUI();
+                this.resetProgress();
+            }
+
+            togglePlayPause() {
+                this.isPlaying = !this.isPlaying;
+                const btn = document.getElementById('playPauseBtn');
+                
+                if (this.isPlaying) {
+                    btn.textContent = '⏸ Pause';
+                    this.startAutoPlay();
+                } else {
+                    btn.textContent = '▶ Play';
+                    if (this.timer) clearInterval(this.timer);
+                    if (this.progressTimer) clearInterval(this.progressTimer);
+                }
+            }
+
+            resetProgress() {
+                const progressFill = document.querySelector('.progress-fill');
+                progressFill.style.width = '0%';
+                if (this.isPlaying) {
+                    this.startProgress();
+                }
+            }
+
+            updateUI() {
+                // Update scenes
+                document.querySelectorAll('.scene').forEach((scene, index) => {
+                    scene.classList.toggle('active', index === this.currentScene);
+                });
+
+                // Update indicators
+                document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === this.currentScene);
+                });
+            }
+        }
+
+        // Initialize the ad player
+        document.addEventListener('DOMContentLoaded', () => {
+            new UGCAdPlayer();
+        });
+    </script>
+</body>
+</html>
